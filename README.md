@@ -1,285 +1,222 @@
-# Conecta_Cripto
+App de Criptomoedas (Flutter + CoinGecko)
+Este é um aplicativo Flutter para rastreamento de criptomoedas que consome a API pública e gratuita do CoinGecko. Ele exibe dados completos sobre o mercado, com foco em usabilidade, pesquisa, gráficos e informações de mercado.
 
+📄 Visão Geral
+O projeto foi construído com uma arquitetura baseada em Models, Services e Screens, garantindo uma separação clara entre lógica de negócio, dados e interface do usuário. Ele também se integra ao Firebase para autenticação e gerenciamento de perfil de usuário.
 
+💡 Tecnologias e Recursos Utilizados
+Flutter 3 / Dart
 
-🚀 Explicando o Projeto do App de Criptomoedas
-Imagine que você quer construir uma casa. O documento que você me enviou é a planta completa dessa casa. Ele não é a casa (o app pronto), mas diz a um construtor (programador) exatamente o que fazer, o que usar e como organizar tudo.
+API REST pública do CoinGecko
 
-Vamos traduzir esse "tecniquês" parte por parte.
+Firebase (Auth, Firestore, Storage)
 
-1. A Grande Ideia: O que o App Faz?
-Em termos simples, este é um projeto para um aplicativo que monitora o preço de criptomoedas.
+Pacote fl_chart para gráficos dinâmicos
 
-Pense nele como um app de previsão do tempo, mas para dinheiro digital (como Bitcoin, Ethereum, etc.). Ele mostra se o preço subiu ou desceu, exibe gráficos e permite até "converter" para saber quanto R$ 100 valeriam em Bitcoin.
+Gerenciamento de estado simples (setState)
 
-2. De Onde Vêm as Informações? (A "API")
-O app não inventa os preços. Ele precisa buscar essas informações em tempo real de algum lugar. É aí que entra a "API do CoinGecko".
+Pesquisa local com TextField
 
-Analogia Fácil: Pense na API como um cardápio gigante e gratuito de um restaurante (o CoinGecko).
+Interface responsiva e moderna
 
-O aplicativo (seu app) é o garçom.
+📌 FuncionalIDADES PRINCIPAIS
+Pesquisar criptomoedas na lista completa.
 
-O usuário (você) pede: "Quero ver o preço do Bitcoin!".
+Converter valores entre cripto e moedas fiduciárias.
 
-O "garçom" (app) vai até o "cardápio" (API) e faz um pedido exato: "Mesa 5 quer o item /coins/markets para a moeda 'bitcoin'".
+Ver pares de negociação (ex: BTC/USDT) para cada moeda.
 
-O "cardápio" (API) devolve a informação: "Aqui está: R$ 350.000,00".
+Visualizar gráficos de preço (Linha) e OHLC (Candlestick).
 
-O "garçom" (app) então mostra isso para você de forma bonita na tela.
+Explorar moedas em alta (Trending), categorias e exchanges.
 
-O documento lista todos os "pedidos" que o app sabe fazer (as "Rotas"), como /coins/markets (pedir a lista de moedas) ou /simple/price (pedir a conversão de um valor).
+Favoritar moedas (com armazenamento local).
 
-3. Como o App se Organiza por Dentro? (Models, Services, Screens)
-O documento diz que o app tem uma "arquitetura" de 3 partes. Isso é só uma forma de organizar o código para não virar bagunça.
+Login de usuário e foto de perfil (via Firebase).
 
-Vamos voltar à analogia do restaurante:
+🌍 API Utilizada (CoinGecko Gratuita)
+Base da API: https://api.coingecko.com/api/v3
 
-Screens (Telas): É o salão do restaurante. É tudo o que você, o cliente, vê. A tela de busca, a tela de gráfico, a tela do conversor. É a parte "bonita" e interativa.
+O app usa as seguintes rotas:
 
-Services (Serviços): São os garçons e cozinheiros. Eles fazem o trabalho pesado nos bastidores. Quando a "Tela" (salão) precisa de algo (ex: "o cliente quer ver o gráfico de 30 dias!"), ela chama um "Serviço" (garçom). Esse serviço vai até a "API" (cardápio/despensa), busca os dados, "cozinha" eles (organiza) e entrega de volta para a "Tela".
+Rota	Descrição	Tela Relacionada
+/coins/markets	Lista de criptos, preços e variações	SearchPage / ConverterPage
+/coins/{id}/market_chart	Dados históricos para gráficos de linha	MarketChartScreen
+/coins/{id}/tickers	Lista de pares de negociação	TickerScreen
+/coins/{id}/ohlc	Dados OHLC (candlestick)	OhlcScreen
+/simple/supported_vs_currencies	Moedas fiduciárias suportadas	SupportedCurrenciesScreen
+/simple/price	Conversão direta de valores	ConverterPage
+/search/trending	Lista de moedas em alta	TrendingPage
+/exchanges	Lista de corretoras (exchanges)	ExchangesPage
+/coins/categories/list	Lista de categorias de moedas	CategoriesPage
 
-Models (Modelos): São as "fichas de receita". Um "Model" diz ao programa o formato exato dos dados. Por exemplo, o coin_model.dart é uma ficha que diz: "Toda 'moeda' tem que ter um nome (String), um símbolo (String), um preço (double) e uma imagem (String)". Isso garante que o "cozinheiro" (Service) sempre pegue os ingredientes certos da "API".
+Exportar para as Planilhas
 
-4. O que Você Pode Fazer no App? (As Telas)
-O documento lista 10 telas principais, que são basicamente as funções do app:
+🏛️ Arquitetura do Projeto
+A aplicação segue uma divisão clara de responsabilidades:
 
-SearchPage: Uma tela para procurar moedas.
+🧩 Models (Modelos de Dados)
+Definem a estrutura dos dados recebidos da API.
 
-ConverterPage: Uma calculadora para trocar uma moeda por outra (ex: Dólar por Bitcoin).
+coin_model.dart: Modela a criptomoeda básica (id, nome, símbolo, preço, variação 24h, imagem).
 
-OhlcScreen: A tela que mostra aqueles gráficos complicados de "vela" (candlestick) que os traders usam para ver a alta e a baixa do dia.
+ticker_model.dart: Modela os pares de negociação (base, target, preço, volume, nome do mercado).
 
-TrendingPage: Mostra quais moedas estão "bombando" agora.
+ohlc_model.dart: Modela os dados de candlestick (data, abertura, alta, baixa, fechamento).
 
-FavoritesPage: Permite salvar suas moedas favoritas para olhar rápido.
+⚙️ Services (Lógica de Negócio e API)
+Classes responsáveis por fazer as chamadas de rede para a API do CoinGecko e tratar os dados.
 
-...e assim por diante (Exchanges, Categorias, etc.).
+coin_service.dart: Busca a lista principal de moedas (/coins/markets).
 
-5. A "Caixa de Ferramentas" (Tecnologias Usadas)
-Para construir a "casa" (o app), o projeto sugere usar ferramentas específicas:
+ticker_service.dart: Busca os pares de negociação para uma moeda específica (/coins/{id}/tickers).
 
-Flutter / Dart: É a "linguagem" e a "máquina" de construção. A grande vantagem é que, com o mesmo código (a mesma "planta"), você constrói o app para Android e iPhone de uma vez só.
+ohlc_service.dart: Busca dados OHLC para os gráficos (1, 7, 14, 30 dias, etc.).
 
-Firebase (Auth, Storage, Firestore): Pense no Firebase como um "faz-tudo" do Google. Em vez de o programador ter que criar um sistema de login e senha do zero (o que é muito difícil), o Firebase já entrega isso pronto. Ele cuida de:
+supported_currencies_service.dart: Busca a lista de moedas fiduciárias suportadas.
 
-Auth (Autenticação): Quem é você? (Login com Google, e-mail, etc.)
+converter_service.dart: Realiza a conversão entre duas moedas (/simple/price).
 
-Storage (Armazenamento): Onde guardar sua foto de perfil.
+📱 Telas (Screens / UI)
+Componentes visuais que o usuário interage. Cada tela utiliza um ou mais Services para buscar e exibir dados.
 
+SearchPage: Lista pesquisável de moedas.
 
+ConverterPage: Permite conversão entre cripto e moedas fiduciárias.
 
-O projeto está organizado em:
+SupportedCurrenciesScreen: Lista todas as moedas fiduciárias suportadas.
 
-/models → Representações dos dados das moedas e APIs.
+TickerScreen: Exibe pares de negociação (ex: BTC/USDT) de uma moeda.
 
-/services → Classes responsáveis por fazer requisições HTTP (camada de rede).
+OhlcScreen: Exibe gráficos OHLC (candlestick) e permite mudar o intervalo de dias.
 
-/screens → Telas da interface do usuário, com widgets e lógica visual.
+MarketChartScreen: Gráfico de preços contínuo e histórico.
 
-🧩 MODELS
-1. OhlcModel
+TrendingPage: Lista as moedas em alta no momento.
 
-Representa os dados de candlestick (OHLC = Open, High, Low, Close) de uma moeda.
+ExchangesPage: Lista as corretoras (exchanges) disponíveis.
 
-class OhlcData {
-  final DateTime time;
-  final double open;
-  final double high;
-  final double low;
-  final double close;
-}
+CategoriesPage: Lista as categorias de criptomoedas.
 
+FavoritesPage: Mostra moedas salvas localmente.
 
-Usado na tela OhlcScreen para renderizar o gráfico de preços históricos.
+🧭 App Drawer (Menu Lateral) e Firebase
+O menu lateral principal permite a navegação entre todas as telas listadas acima. Além disso, ele exibe a foto de perfil do usuário, que é integrada com o Firebase:
 
-⚙️ SERVICES
-1. OhlcService
+Firebase Auth: Para login e gerenciamento de sessão.
 
-Responsável por buscar os dados históricos de uma moeda usando a API pública do CoinGecko:
+Firebase Storage: Para upload e armazenamento da foto de perfil.
 
-Endpoint: /coins/{id}/ohlc?vs_currency=usd&days={dias}
+Firebase Firestore: Para salvar dados do usuário vinculados ao seu login.
 
-Retorna uma lista de candles (preços abertos, fechados, máximos e mínimos).
+Versão 2: README Completo (Sem Emojis)
+App de Criptomoedas (Flutter + CoinGecko)
+Este é um aplicativo Flutter para rastreamento de criptomoedas que consome a API pública e gratuita do CoinGecko. Ele exibe dados completos sobre o mercado, com foco em usabilidade, pesquisa, gráficos e informações de mercado.
 
-2. SupportedCurrenciesService
+Visão Geral
+O projeto foi construído com uma arquitetura baseada em Models, Services e Screens, garantindo uma separação clara entre lógica de negócio, dados e interface do usuário. Ele também se integra ao Firebase para autenticação e gerenciamento de perfil de usuário.
 
-Busca todas as moedas suportadas pela API de conversão.
-Exemplo: USD, BRL, EUR, BTC, ETH, etc.
+Tecnologias e Recursos Utilizados
+Flutter 3 / Dart
 
-Endpoint: /simple/supported_vs_currencies
+API REST pública do CoinGecko
 
-Retorna uma lista de moedas que o usuário pode usar para converter ou exibir preços.
+Firebase (Auth, Firestore, Storage)
 
-Usada em:
+Pacote fl_chart para gráficos dinâmicos
 
-ConverterPage
+Gerenciamento de estado simples (setState)
 
-SupportedCurrenciesScreen
+Pesquisa local com TextField
 
-3. CoinService (implícito nas telas de pesquisa e tendência)
+Interface responsiva e moderna
 
-Faz requisições para buscar informações gerais sobre criptomoedas:
+FuncionalIDADES PRINCIPAIS
+Pesquisar criptomoedas na lista completa.
 
-/coins/markets
+Converter valores entre cripto e moedas fiduciárias.
 
-/search/trending
+Ver pares de negociação (ex: BTC/USDT) para cada moeda.
 
-/exchanges
+Visualizar gráficos de preço (Linha) e OHLC (Candlestick).
 
-/coins/categories
+Explorar moedas em alta (Trending), categorias e exchanges.
 
-Usado por várias telas para exibir rankings, categorias e informações gerais.
+Favoritar moedas (com armazenamento local).
 
-📱 SCREENS (TELAS)
+Login de usuário e foto de perfil (via Firebase).
 
-A seguir, a explicação detalhada de cada tela do app:
+API Utilizada (CoinGecko Gratuita)
+Base da API: https://api.coingecko.com/api/v3
 
-1. SearchPage
+O app usa as seguintes rotas:
 
-Função: Permitir ao usuário buscar qualquer criptomoeda pelo nome ou símbolo.
-Principais recursos:
+Rota	Descrição	Tela Relacionada
+/coins/markets	Lista de criptos, preços e variações	SearchPage / ConverterPage
+/coins/{id}/market_chart	Dados históricos para gráficos de linha	MarketChartScreen
+/coins/{id}/tickers	Lista de pares de negociação	TickerScreen
+/coins/{id}/ohlc	Dados OHLC (candlestick)	OhlcScreen
+/simple/supported_vs_currencies	Moedas fiduciárias suportadas	SupportedCurrenciesScreen
+/simple/price	Conversão direta de valores	ConverterPage
+/search/trending	Lista de moedas em alta	TrendingPage
+/exchanges	Lista de corretoras (exchanges)	ExchangesPage
+/coins/categories/list	Lista de categorias de moedas	CategoriesPage
 
-Campo de texto com onChanged para busca instantânea.
+Exportar para as Planilhas
 
-Lista de resultados (nome, símbolo, preço e imagem).
+Arquitetura do Projeto
+A aplicação segue uma divisão clara de responsabilidades:
 
-A busca consome a rota /search do CoinGecko.
+Models (Modelos de Dados)
+Definem a estrutura dos dados recebidos da API.
 
-Objetivo: Encontrar moedas rapidamente e navegar para outras telas (detalhes, gráficos, etc.).
+coin_model.dart: Modela a criptomoeda básica (id, nome, símbolo, preço, variação 24h, imagem).
 
-2. ConverterPage
+ticker_model.dart: Modela os pares de negociação (base, target, preço, volume, nome do mercado).
 
-Função: Converter valores entre duas moedas — por exemplo, converter 1 BTC → USD, BRL ou ETH.
+ohlc_model.dart: Modela os dados de candlestick (data, abertura, alta, baixa, fechamento).
 
-Componentes principais:
+Services (Lógica de Negócio e API)
+Classes responsáveis por fazer as chamadas de rede para a API do CoinGecko e tratar os dados.
 
-Campo de entrada (TextField) para digitar o valor.
+coin_service.dart: Busca a lista principal de moedas (/coins/markets).
 
-Dropdown com lista de moedas obtida pelo SupportedCurrenciesService.
+ticker_service.dart: Busca os pares de negociação para uma moeda específica (/coins/{id}/tickers).
 
-Botão de conversão que chama o endpoint:
+ohlc_service.dart: Busca dados OHLC para os gráficos (1, 7, 14, 30 dias, etc.).
 
-/simple/price?ids={moeda}&vs_currencies={moedaDestino}
+supported_currencies_service.dart: Busca a lista de moedas fiduciárias suportadas.
 
+converter_service.dart: Realiza a conversão entre duas moedas (/simple/price).
 
-Exibe o resultado da conversão.
+Telas (Screens / UI)
+Componentes visuais que o usuário interage. Cada tela utiliza um ou mais Services para buscar e exibir dados.
 
-Objetivo: Ferramenta prática de conversão entre moedas fiat e cripto.
+SearchPage: Lista pesquisável de moedas.
 
-3. TickerScreen
+ConverterPage: Permite conversão entre cripto e moedas fiduciárias.
 
-Função: Exibir os preços atuais das criptomoedas em tempo real (ticker).
+SupportedCurrenciesScreen: Lista todas as moedas fiduciárias suportadas.
 
-Recursos:
+TickerScreen: Exibe pares de negociação (ex: BTC/USDT) de uma moeda.
 
-Atualização automática (pull-to-refresh).
+OhlcScreen: Exibe gráficos OHLC (candlestick) e permite mudar o intervalo de dias.
 
-Listagem com nome, símbolo, preço atual e variação.
+MarketChartScreen: Gráfico de preços contínuo e histórico.
 
-Usa a rota /coins/markets?vs_currency=usd&order=market_cap_desc.
+TrendingPage: Lista as moedas em alta no momento.
 
-Objetivo: Fornecer uma visão geral de mercado com os ativos mais populares.
+ExchangesPage: Lista as corretoras (exchanges) disponíveis.
 
-4. OhlcScreen
+CategoriesPage: Lista as categorias de criptomoedas.
 
-Função: Exibir o gráfico de variação histórica (OHLC) de uma moeda.
+FavoritesPage: Mostra moedas salvas localmente.
 
-Destaques técnicos:
+App Drawer (Menu Lateral) e Firebase
+O menu lateral principal permite a navegação entre todas as telas listadas acima. Além disso, ele exibe a foto de perfil do usuário, que é integrada com o Firebase:
 
-Campo de busca para escolher a moeda (Bitcoin, Ethereum, etc.).
+Firebase Auth: Para login e gerenciamento de sessão.
 
-Dropdown de período (1, 7, 14, 30, 90, 365 dias).
+Firebase Storage: Para upload e armazenamento da foto de perfil.
 
-Gráfico com fl_chart (LineChart).
-
-Tratamento de erro e indicador de carregamento.
-
-Objetivo: Mostrar como o preço de uma moeda evoluiu com o tempo.
-
-5. SupportedCurrenciesScreen
-
-Função: Mostrar todas as moedas suportadas pela API.
-
-Interface:
-
-Lista simples com as siglas das moedas (USD, BRL, EUR, BTC...).
-
-Botão de atualização para recarregar a lista.
-
-Objetivo: Ajudar o usuário a saber quais pares de moedas podem ser usados na conversão.
-
-6. TrendingPage
-
-Função: Exibir as criptomoedas mais populares no momento.
-
-Recursos:
-
-Lista vinda da rota /search/trending.
-
-Mostra nome, símbolo e posição no ranking de popularidade.
-
-Objetivo: Destacar as moedas com maior volume de busca e interesse.
-
-7. ExchangesPage
-
-Função: Listar as principais corretoras (exchanges) de criptomoedas.
-
-Dados da API:
-
-/exchanges
-
-Campos: nome, país, volume de trade, número de moedas listadas.
-
-Objetivo: Exibir onde é possível negociar as criptos listadas.
-
-8. CategoriesPage
-
-Função: Listar as categorias de criptomoedas (como DeFi, Metaverse, Gaming, etc.)
-
-Endpoint usado:
-/coins/categories
-
-Exibe:
-
-Nome da categoria.
-
-Market Cap total.
-
-Variação percentual nas últimas 24h.
-
-Objetivo: Ajudar o usuário a entender o desempenho por setor do mercado cripto.
-
-9. FavoritesPage
-
-Função: Permitir que o usuário salve suas moedas favoritas.
-
-Detalhes:
-
-Armazena localmente (ex: SharedPreferences).
-
-Exibe lista de moedas marcadas como favoritas.
-
-Permite remover moedas da lista.
-
-Objetivo: Criar uma área personalizada com os ativos preferidos do usuário.
-
-🌍 ROTAS USADAS (versão gratuita da API CoinGecko)
-
-Todas as telas utilizam endpoints gratuitos da CoinGecko (sem autenticação):
-
-Tela	Endpoint	Descrição
-SearchPage	/search	Busca moedas por nome/símbolo
-ConverterPage	/simple/price	Converte valores entre moedas
-SupportedCurrenciesScreen	/simple/supported_vs_currencies	Lista moedas suportadas
-TickerScreen	/coins/markets	Exibe preços atuais
-OhlcScreen	/coins/{id}/ohlc	Busca dados históricos OHLC
-TrendingPage	/search/trending	Moedas mais buscadas
-ExchangesPage	/exchanges	Lista de corretoras
-CategoriesPage	/coins/categories	Categorias de moedas
-FavoritesPage	— (local storage)	Salva favoritos no dispositivo
-
-Firestore (Banco de Dados): Onde guardar suas moedas favoritas.
-
-fl_chart: Um "kit" de peças prontas para desenhar os gráficos bonitos de linha e de vela, para que o programador não precise desenhá-los "na mão".
-
-
+Firebase Firestore: Para salvar dados do usuário vinculados ao seu login.
