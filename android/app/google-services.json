@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "146525992799",
+    "project_id": "cripto-flutter-32f70",
+    "storage_bucket": "cripto-flutter-32f70.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:146525992799:android:f5cb6c64e7363aee6728ea",
+        "android_client_info": {
+          "package_name": "com.example.login"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAe39sLFuLPdpzcHr5ktKq5jQoFXtNzCP0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
